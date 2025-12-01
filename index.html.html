@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="2025년 최신 기준 출산휴가, 육아휴직 급여 계산기. 26개 출산·육아기 근로자 권리를 한눈에 확인하세요. 강릉노무사 노동법률다현">
+    <meta name="keywords" content="출산휴가계산기, 육아휴직급여, 강릉노무사, 출산전후휴가, 배우자출산휴가, 2025년육아휴직">
+    <meta property="og:title" content="출산·육아기 근로자 권리 계산기 | 노동법률 다현">
+    <meta property="og:description" content="2025년 최신! 출산휴가·육아휴직 급여 자동계산. 26개 제도 한눈에 확인">
+    <meta property="og:type" content="website">
+    <title>출산·육아기 근로자 권리 계산기 | 노동법률 다현</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FED7E2 50%, #E9D8FD 100%);
+            min-height: 100vh;
+            padding: 12px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        /* 헤더 */
+        .header {
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            position: relative;
+        }
+        
+        .badge-2025 {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #764BA2;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 12px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* 탭 네비게이션 */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 12px 8px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* 메인 컨텐츠 */
+        .main-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            min-height: 50vh;
+        }
+        
+        /* 스텝 인디케이터 */
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        
+        .step-dot.active {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        .step-dot.completed {
+            background: #48BB78;
+        }
+        
+        /* 제목 스타일 */
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2D3748;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .step-subtitle {
+            color: #718096;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        /* 상황 선택 그리드 */
+        .situation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .situation-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 8px;
+            border: 2px solid #E2E8F0;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .situation-btn:hover, .situation-btn.selected {
+            border-color: #667EEA;
+            background: linear-gradient(135deg, #EBF4FF 0%, #F0E6FF 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .situation-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .situation-label {
+            font-weight: 600;
+            color: #2D3748;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        
+        .situation-desc {
+            font-size: 0.75rem;
+            color: #718096;
+            text-align: center;
+            line-height: 1.3;
+        }
+        
+        /* 옵션 리스트 */
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn:hover, .option-btn.selected {
+            border-color: #667EEA;
+            background: linear-gradient(135deg, #EBF4FF 0%, #F0E6FF 100%);
+            transform: translateX(5px);
+        }
+        
+        .option-label {
+            font-weight: 500;
+            color: #2D3748;
+            font-size: 1rem;
+        }
+        
+        .option-note {
+            font-size: 0.75rem;
+            color: #E53E3E;
+            background: #FED7D7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        /* 입력 필드 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wage-input {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: right;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .wage-input:focus {
+            border-color: #667EEA;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .input-unit {
+            font-size: 1rem;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .input-preview {
+            color: #667EEA;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: right;
+        }
+        
+        /* 추가 옵션 */
+        .extra-options {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 2px dashed #E2E8F0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #F7FAFC;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checkbox-item:hover {
+            background: #EDF2F7;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: #667EEA;
+            cursor: pointer;
+        }
+        
+        .checkbox-item span {
+            color: #4A5568;
+            font-size: 0.95rem;
+        }
+        
+        .select-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            background: #F7FAFC;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .select-group label {
+            color: #4A5568;
+            font-size: 0.95rem;
+            min-width: 100px;
+        }
+        
+        .select-group select {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .select-group select:focus {
+            border-color: #667EEA;
+        }
+        
+        /* 버튼 */
+        .primary-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.35);
+        }
+        
+        .primary-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.45);
+        }
+        
+        .primary-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .secondary-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            background: #E2E8F0;
+            color: #4A5568;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .secondary-btn:hover {
+            background: #CBD5E0;
+        }
+        
+        /* 결과 화면 */
+        .result-header {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 2px dashed #E2E8F0;
+            margin-bottom: 24px;
+        }
+        
+        .result-title {
+            font-size: 1.5rem;
+            color: #2D3748;
+            margin-bottom: 16px;
+        }
+        
+        .total-benefit-box {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            padding: 20px;
+            border-radius: 18px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .benefit-label {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+        
+        .benefit-amount {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .benefit-note {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+        
+        /* 권리 목록 */
+        .rights-section h3 {
+            font-size: 1.15rem;
+            color: #2D3748;
+            margin-bottom: 16px;
+        }
+        
+        .category-group {
+            margin-bottom: 16px;
+        }
+        
+        .category-header {
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .right-card {
+            background: #F7FAFC;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+        
+        .right-card:hover {
+            background: #EDF2F7;
+        }
+        
+        .right-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 4px;
+        }
+        
+        .right-desc {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+        
+        .right-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag-benefit {
+            background: linear-gradient(135deg, #48BB78 0%, #38A169 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .tag-period {
+            background: linear-gradient(135deg, #667EEA 0%, #5A67D8 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .calc-detail-btn {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid #667EEA;
+            color: #667EEA;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .calc-detail-btn:hover {
+            background: #667EEA;
+            color: white;
+        }
+        
+        /* CTA 박스 */
+        .cta-box {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FED7E2 100%);
+            border: 3px solid #FC8181;
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        
+        .cta-box.urgent {
+            background: linear-gradient(135deg, #FED7D7 0%, #FEB2B2 100%);
+            border-color: #E53E3E;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+        }
+        
+        .cta-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #C53030;
+            margin-bottom: 16px;
+        }
+        
+        .cta-phone {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2D3748;
+            margin-bottom: 4px;
+        }
+        
+        .cta-phone a {
+            color: #2D3748;
+            text-decoration: none;
+        }
+        
+        .cta-time {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+        
+        .cta-kakao {
+            display: inline-block;
+            background: #FEE500;
+            color: #3C1E1E;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .cta-kakao:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(254, 229, 0, 0.5);
+        }
+        
+        /* 모달 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #E2E8F0;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .modal-close:hover {
+            background: #CBD5E0;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            color: #2D3748;
+            margin-bottom: 16px;
+            padding-right: 40px;
+            font-weight: 700;
+        }
+        
+        .calc-info-box {
+            background: linear-gradient(135deg, #EBF4FF 0%, #F0E6FF 100%);
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #667EEA;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .calc-row:last-child {
+            border-bottom: none;
+        }
+        
+        .calc-row.total {
+            background: linear-gradient(135deg, #EBF4FF 0%, #F0E6FF 100%);
+            margin: 16px -24px;
+            padding: 18px 24px;
+            border: none;
+        }
+        
+        .calc-row.total .calc-label {
+            font-weight: 700;
+        }
+        
+        .calc-label {
+            color: #4A5568;
+        }
+        
+        .calc-value {
+            font-weight: 700;
+            color: #667EEA;
+            font-size: 1.05rem;
+        }
+        
+        .breakdown-list {
+            margin: 16px 0;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #E2E8F0;
+            font-size: 0.9rem;
+        }
+        
+        .breakdown-month {
+            color: #718096;
+        }
+        
+        .breakdown-amount {
+            font-weight: 600;
+            color: #2D3748;
+        }
+        
+        .formula-box {
+            background: #F7FAFC;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            color: #4A5568;
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+        
+        .formula-box strong {
+            color: #2D3748;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        /* 위험신호 체크 */
+        .danger-list {
+            margin-bottom: 24px;
+        }
+        
+        .danger-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #F7FAFC;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .danger-item:hover {
+            background: #EDF2F7;
+        }
+        
+        .danger-item.checked {
+            background: #FED7D7;
+            border-color: #FC8181;
+        }
+        
+        .danger-item input[type="checkbox"] {
+            margin-top: 2px;
+            width: 20px;
+            height: 20px;
+            accent-color: #E53E3E;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .danger-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #2D3748;
+            line-height: 1.5;
+        }
+        
+        .severity-badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .severity-badge.critical { background: #E53E3E; color: white; }
+        .severity-badge.high { background: #DD6B20; color: white; }
+        .severity-badge.medium { background: #D69E2E; color: white; }
+        .severity-badge.low { background: #38A169; color: white; }
+        
+        .danger-result {
+            border: 3px solid;
+            border-radius: 18px;
+            padding: 20px;
+        }
+        
+        .danger-level {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .advice-section h4 {
+            font-size: 1rem;
+            color: #2D3748;
+            margin-bottom: 12px;
+        }
+        
+        .advice-item {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .advice-item strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #4A5568;
+            margin-bottom: 8px;
+        }
+        
+        .advice-item p {
+            font-size: 0.85rem;
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        /* 푸터 */
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            margin-top: 16px;
+        }
+        
+        .footer-logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #667EEA;
+            margin-bottom: 8px;
+        }
+        
+        .footer-info {
+            font-size: 0.8rem;
+            color: #718096;
+            line-height: 1.7;
+        }
+        
+        /* 숨김 클래스 */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 반응형 */
+        @media (max-width: 360px) {
+            .situation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .benefit-amount {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1>출산·육아기 근로자 권리</h1>
+            <p>26개 제도, 한눈에 확인하고 계산하세요</p>
+            <span class="badge-2025">✨ 2025년 최신 기준</span>
+        </header>
+        
+        <!-- 탭 네비게이션 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="diagnosis">📋 내 권리 찾기</button>
+            <button class="tab-btn" data-tab="danger">⚠️ 위험신호 체크</button>
+        </nav>
+        
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <!-- 진단 탭 -->
+            <div id="diagnosis-tab">
+                <!-- 스텝 인디케이터 -->
+                <div class="step-indicator" id="step-indicator">
+                    <div class="step-dot active" data-step="0"></div>
+                    <div class="step-dot" data-step="1"></div>
+                    <div class="step-dot" data-step="2"></div>
+                    <div class="step-dot" data-step="3"></div>
+                </div>
+                
+                <!-- Step 0: 상황 선택 -->
+                <div id="step-0" class="step-content">
+                    <h2 class="step-title">현재 상황을 선택하세요</h2>
+                    <p class="step-subtitle">가장 가까운 상황을 선택해주세요</p>
+                    <div class="situation-grid" id="situation-grid">
+                        <!-- JS로 생성 -->
+                    </div>
+                </div>
+                
+                <!-- Step 1: 고용형태 -->
+                <div id="step-1" class="step-content hidden">
+                    <h2 class="step-title">고용 형태를 선택하세요</h2>
+                    <p class="step-subtitle">현재 근로계약 형태를 선택해주세요</p>
+                    <div class="option-list" id="employment-list">
+                        <!-- JS로 생성 -->
+                    </div>
+                </div>
+                
+                <!-- Step 2: 고용보험 -->
+                <div id="step-2" class="step-content hidden">
+                    <h2 class="step-title">고용보험 가입 기간</h2>
+                    <p class="step-subtitle">현 직장 포함 총 가입기간</p>
+                    <div class="option-list" id="insurance-list">
+                        <!-- JS로 생성 -->
+                    </div>
+                </div>
+                
+                <!-- Step 3: 급여/추가옵션 -->
+                <div id="step-3" class="step-content hidden">
+                    <h2 class="step-title">월 통상임금 (세전)</h2>
+                    <p class="step-subtitle">급여명세서의 통상임금 기준</p>
+                    
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <input type="number" id="wage-input" class="wage-input" placeholder="예: 3000000">
+                            <span class="input-unit">원</span>
+                        </div>
+                        <div class="input-preview" id="wage-preview"></div>
+                    </div>
+                    
+                    <div class="extra-options" id="extra-options">
+                        <!-- JS로 생성 -->
+                    </div>
+                    
+                    <button class="primary-btn" id="calculate-btn" disabled>결과 확인하기</button>
+                </div>
+                
+                <!-- Step 4: 결과 -->
+                <div id="step-4" class="step-content hidden">
+                    <div class="result-header">
+                        <h2 class="result-title">📋 권리 분석 결과</h2>
+                        <div class="total-benefit-box">
+                            <span class="benefit-label">총 예상 급여</span>
+                            <span class="benefit-amount" id="total-benefit">0원</span>
+                        </div>
+                        <p class="benefit-note">* 본인의 통상임금, 가입기간, 사용기간에 따라 달라질 수 있습니다</p>
+                    </div>
+                    
+                    <div class="rights-section">
+                        <h3 id="rights-count">해당되는 제도 (0개)</h3>
+                        <div id="rights-list">
+                            <!-- JS로 생성 -->
+                        </div>
+                    </div>
+                    
+                    <div class="cta-box">
+                        <div class="cta-title">📞 지금 바로 무료상담 받으세요</div>
+                        <div class="cta-phone"><a href="tel:033-645-5930">☎ 033-645-5930</a></div>
+                        <div class="cta-time">평일 09:00~18:00</div>
+                        <a href="https://pf.kakao.com/_xnKxdxfxj" target="_blank" class="cta-kakao">💬 카톡상담: 노동법률 다현</a>
+                    </div>
+                    
+                    <button class="secondary-btn" id="restart-btn">처음부터 다시하기</button>
+                </div>
+            </div>
+            
+            <!-- 위험신호 탭 -->
+            <div id="danger-tab" class="hidden">
+                <h2 class="step-title">⚠️ 위험신호 체크</h2>
+                <p class="step-subtitle">해당되는 항목을 모두 체크해주세요</p>
+                
+                <div class="danger-list" id="danger-list">
+                    <!-- JS로 생성 -->
+                </div>
+                
+                <div class="danger-result" id="danger-result" style="border-color: #77DD77;">
+                    <div class="danger-level" id="danger-level" style="color: #77DD77;">✅ 양호</div>
+                    <div class="advice-section" id="advice-section">
+                        <!-- JS로 생성 -->
+                    </div>
+                </div>
+                
+                <div class="cta-box" id="danger-cta" style="display: none;">
+                    <div class="cta-title">🚨 지금 즉시 상담이 필요합니다</div>
+                    <div class="cta-phone"><a href="tel:033-645-5930">☎ 033-645-5930</a></div>
+                    <div class="cta-time">평일 09:00~18:00</div>
+                    <a href="https://pf.kakao.com/_xnKxdxfxj" target="_blank" class="cta-kakao">💬 카톡상담: 노동법률 다현</a>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 모달 -->
+        <div class="modal-overlay" id="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">×</button>
+                <div id="modal-body">
+                    <!-- JS로 생성 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 푸터 -->
+        <footer class="footer">
+            <div class="footer-logo">노동법률 다현</div>
+            <div class="footer-info">
+                공인노무사 이근<br>
+                강원특별자치도 강릉시 교동광장로 90<br>
+                ☎ 033-645-5930
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // ========== 데이터 ==========
+        const POLICY_2025 = {
+            maternity: {
+                normal: { days: 90, postMin: 45 },
+                twins: { days: 120, postMin: 60 },
+                premature: { days: 100, postMin: 55 },
+                monthlyMax: 2100000
+            },
+            parental: {
+                maxMonths: 18,
+                first3: { rate: 1.0, max: 2500000 },
+                next3: { rate: 1.0, max: 2000000 },
+                after6: { rate: 0.8, max: 1600000, min: 700000 },
+                singleParentBonus: 500000
+            },
+            spouse: {
+                days: 20,
+                usagePeriod: 120,
+                dailyMax: 80383
+            },
+            miscarriage: {
+                under11: 10,
+                week12to15: 30,
+                week16to21: 60,
+                week22to27: 90,
+                over28: 90
+            }
+        };
+        
+        const SITUATIONS = [
+            { value: 'pregnant', icon: '🤰', label: '임신 중', desc: '현재 임신 중이에요' },
+            { value: 'postBirth', icon: '👶', label: '출산 예정/직후', desc: '곧 출산하거나 막 출산했어요' },
+            { value: 'childcare', icon: '👨‍👩‍👧', label: '육아 중', desc: '아이를 키우고 있어요' },
+            { value: 'miscarriage', icon: '💔', label: '유산/사산', desc: '유산이나 사산을 경험했어요' },
+            { value: 'infertility', icon: '💉', label: '난임 치료 중', desc: '난임 치료를 받고 있어요' },
+            { value: 'familyCare', icon: '👨‍👩‍👧‍👦', label: '가족 돌봄', desc: '가족 돌봄이 필요해요' },
+            { value: 'spousePostBirth', icon: '👨', label: '배우자 출산', desc: '배우자가 출산했어요 (남성)' },
+            { value: 'returned', icon: '🔙', label: '복직 후', desc: '휴직 후 복귀했어요' }
+        ];
+        
+        const EMPLOYMENT_TYPES = [
+            { value: 'regular5+', label: '정규직 (5인 이상)', note: '' },
+            { value: 'regular5-', label: '정규직 (5인 미만)', note: '일부 제한' },
+            { value: 'contract', label: '계약직/기간제', note: '기간 내' },
+            { value: 'parttime', label: '파트타임', note: '' },
+            { value: 'special', label: '특수고용/프리랜서', note: '제한적' }
+        ];
+        
+        const INSURANCE_OPTIONS = [
+            { value: '180+', label: '180일 이상', note: '' },
+            { value: '180-', label: '180일 미만', note: '급여 제한' },
+            { value: 'none', label: '미가입', note: '급여 불가' }
+        ];
+        
+        const CATEGORIES = {
+            pregnancy: { name: '임신기 보호', icon: '🤰', color: '#FF9AA2' },
+            maternity: { name: '출산 휴가', icon: '👶', color: '#FFB7B2' },
+            parental: { name: '육아휴직', icon: '👨‍👩‍👧', color: '#FFDAC1' },
+            reduced: { name: '근로시간 단축', icon: '⏰', color: '#E2F0CB' },
+            infertility: { name: '난임 지원', icon: '💉', color: '#B5EAD7' },
+            family: { name: '가족 돌봄', icon: '👨‍👩‍👧‍👦', color: '#C7CEEA' },
+            return: { name: '복직 후 보호', icon: '🛡️', color: '#DCD0FF' }
+        };
+        
+        const ALL_RIGHTS = [
+            { id: 1, cat: 'pregnancy', name: '임신기 근로시간 단축', desc: '1일 2시간 단축, 임금 삭감 없음', cond: (f) => f.situation === 'pregnant', benefit: '임금 100%', period: '임신 전 기간' },
+            { id: 2, cat: 'pregnancy', name: '태아검진시간', desc: '정기검진을 위한 유급 시간', cond: (f) => f.situation === 'pregnant', benefit: '유급', period: '임신주수별' },
+            { id: 3, cat: 'pregnancy', name: '야간·휴일근로 제한', desc: '본인 요청 시 면제', cond: (f) => f.situation === 'pregnant', benefit: '-', period: '임신 기간' },
+            { id: 4, cat: 'pregnancy', name: '연장근로 제한', desc: '본인 요청 시 면제', cond: (f) => f.situation === 'pregnant', benefit: '-', period: '임신 기간' },
+            { id: 5, cat: 'pregnancy', name: '유해·위험업무 금지', desc: '법정 유해업무 배치 금지', cond: (f) => f.situation === 'pregnant', benefit: '-', period: '임신 기간' },
+            { id: 6, cat: 'pregnancy', name: '출퇴근시간 변경', desc: '1일 1시간 범위 내 조정', cond: (f) => f.situation === 'pregnant', benefit: '-', period: '임신 기간' },
+            { id: 7, cat: 'pregnancy', name: '임신 중 육아휴직', desc: '임신 중에도 사용 가능', cond: (f) => f.situation === 'pregnant' && f.hasOtherChildren, benefit: '육아휴직급여', period: '최대 18개월' },
+            { id: 8, cat: 'maternity', name: '출산전후휴가', desc: '90일 (출산 후 45일 이상)', cond: (f) => f.situation === 'pregnant' || f.situation === 'postBirth', benefit: '월 최대 210만원', period: '90일', calc: 'maternity' },
+            { id: 9, cat: 'maternity', name: '다태아 출산전후휴가', desc: '120일 (출산 후 60일 이상)', cond: (f) => (f.situation === 'pregnant' || f.situation === 'postBirth') && f.isTwins, benefit: '월 최대 210만원', period: '120일', calc: 'maternity' },
+            { id: 10, cat: 'maternity', name: '미숙아 출산전후휴가', desc: '100일 (출산 후 55일 이상)', cond: (f) => f.situation === 'postBirth' && f.isPremature, benefit: '월 최대 210만원', period: '100일', calc: 'maternity' },
+            { id: 11, cat: 'maternity', name: '유산·사산휴가', desc: '임신주수별 10~90일', cond: (f) => f.situation === 'miscarriage', benefit: '통상임금 100%', period: '주수별 차등', calc: 'miscarriage' },
+            { id: 12, cat: 'maternity', name: '배우자 출산휴가', desc: '20일 (2025년 확대)', cond: (f) => f.situation === 'spousePostBirth', benefit: '20일 전액', period: '출산 후 120일 내', calc: 'spouse' },
+            { id: 13, cat: 'parental', name: '육아휴직', desc: '최대 1년 6개월 (2025년)', cond: (f) => f.situation === 'childcare' && f.childAge <= 8, benefit: '월 최대 250만원', period: '최대 18개월', calc: 'parental' },
+            { id: 14, cat: 'parental', name: '6+6 부모육아휴직제', desc: '부모 동시 사용 시 상향', cond: (f) => f.situation === 'childcare' && f.bothParentsUse, benefit: '월 최대 250만원', period: '각 6개월', calc: 'sixPlusSix' },
+            { id: 15, cat: 'parental', name: '한부모 육아휴직 특례', desc: '첫 3개월 급여 상향', cond: (f) => f.situation === 'childcare' && f.isSingleParent, benefit: '월 최대 300만원', period: '첫 3개월' },
+            { id: 16, cat: 'parental', name: '아빠 육아휴직 보너스', desc: '두 번째 사용자 상향', cond: (f) => f.situation === 'childcare' && f.isSecondUser, benefit: '통상임금 100%', period: '3개월' },
+            { id: 17, cat: 'reduced', name: '육아기 근로시간 단축', desc: '주 15~35시간 근무', cond: (f) => f.situation === 'childcare' && f.childAge <= 12, benefit: '단축 비율', period: '최대 3년' },
+            { id: 18, cat: 'reduced', name: '임신기 근로시간 단축', desc: '1일 2시간 단축', cond: (f) => f.situation === 'pregnant', benefit: '임금 삭감 없음', period: '임신 전 기간' },
+            { id: 19, cat: 'infertility', name: '난임치료휴가', desc: '연 6일 (유급 2일)', cond: (f) => f.situation === 'infertility', benefit: '2일 유급', period: '연 6일' },
+            { id: 20, cat: 'family', name: '가족돌봄휴직', desc: '연 최대 90일', cond: (f) => f.situation === 'familyCare', benefit: '무급', period: '연 90일' },
+            { id: 21, cat: 'family', name: '가족돌봄휴가', desc: '연 10일', cond: (f) => f.situation === 'familyCare', benefit: '무급', period: '연 10일' },
+            { id: 22, cat: 'family', name: '가족돌봄 근로시간 단축', desc: '주 15~30시간', cond: (f) => f.situation === 'familyCare', benefit: '무급', period: '1년' },
+            { id: 23, cat: 'family', name: '긴급 가족돌봄휴가', desc: '감염병 등 긴급 시', cond: (f) => f.situation === 'familyCare', benefit: '무급', period: '연 10일' },
+            { id: 24, cat: 'return', name: '동일·동등 업무 복귀', desc: '휴직 전과 동일 업무 보장', cond: (f) => f.situation === 'returned', benefit: '법적 보장', period: '-' },
+            { id: 25, cat: 'return', name: '해고 금지', desc: '휴가·휴직 중 해고 금지', cond: () => true, benefit: '법적 보호', period: '휴가/휴직 중' },
+            { id: 26, cat: 'return', name: '불이익처우 금지', desc: '휴직 사용으로 인한 불이익 금지', cond: () => true, benefit: '법적 보호', period: '-' }
+        ];
+        
+        const DANGER_SIGNS = [
+            { id: 1, text: '휴직 복귀 후 기존과 다른 업무(부서)로 배치되었다', severity: 'high', advice: '동일·동등 업무 복귀권 위반 가능성. 즉시 서면 이의제기 필요.' },
+            { id: 2, text: '휴직 기간이 승진·호봉에서 제외되었다', severity: 'high', advice: '불이익처우에 해당할 수 있음. 인사규정 확인 후 문제제기.' },
+            { id: 3, text: '휴직 후 연봉/급여가 감소했다', severity: 'high', advice: '정당한 사유 없는 임금 삭감은 불이익처우. 근거 요청 필요.' },
+            { id: 4, text: '복귀 후 업무량이 과도하게 증가했다', severity: 'medium', advice: '은근한 퇴사 압박일 수 있음. 기록 남기며 대응.' },
+            { id: 5, text: '휴직 신청 시 눈치를 주거나 만류했다', severity: 'medium', advice: '법적 권리 행사 방해. 서면으로 신청하고 기록 보관.' },
+            { id: 6, text: '동료들로부터 따돌림이나 비난을 받는다', severity: 'medium', advice: '직장내괴롭힘에 해당할 수 있음. 증거 확보 중요.' },
+            { id: 7, text: '인사평가에서 불이익을 받았다', severity: 'high', advice: '휴직 사용 이유의 저평가는 명백한 불이익처우.' },
+            { id: 8, text: '계약 갱신이 거부되었다', severity: 'critical', advice: '부당해고에 해당. 즉시 전문가 상담 필요.' },
+            { id: 9, text: '퇴직을 권유받았다', severity: 'critical', advice: '강요에 의한 퇴직은 무효. 절대 서명하지 말고 즉시 상담.' },
+            { id: 10, text: '업무 인수인계가 안 되어 있다', severity: 'low', advice: '복귀 전 인수인계 요청. 거부 시 서면 기록.' }
+        ];
+        
+        // ========== 상태 ==========
+        let currentStep = 0;
+        let formData = {
+            situation: '',
+            employmentType: '',
+            insuranceDays: '',
+            monthlyWage: 0,
+            childAge: 0,
+            isTwins: false,
+            isPremature: false,
+            pregnancyWeeks: 0,
+            hasOtherChildren: false,
+            bothParentsUse: false,
+            isSingleParent: false,
+            isSecondUser: false,
+            desiredParentalMonths: 12
+        };
+        let dangerChecks = {};
+        
+        // ========== 유틸 함수 ==========
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('ko-KR').format(Math.round(num));
+        }
+        
+        function showStep(step) {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.step-dot').forEach((dot, i) => {
+                dot.classList.remove('active', 'completed');
+                if (i < step) dot.classList.add('completed');
+                if (i === step) dot.classList.add('active');
+            });
+            
+            if (step === 4) {
+                document.getElementById('step-indicator').classList.add('hidden');
+            } else {
+                document.getElementById('step-indicator').classList.remove('hidden');
+            }
+            
+            currentStep = step;
+        }
+        
+        // ========== 계산 함수 ==========
+        function calcMaternity() {
+            const wage = formData.monthlyWage || 0;
+            const p = POLICY_2025.maternity;
+            let days = p.normal.days;
+            let postMin = p.normal.postMin;
+            
+            if (formData.isTwins) { days = p.twins.days; postMin = p.twins.postMin; }
+            else if (formData.isPremature) { days = p.premature.days; postMin = p.premature.postMin; }
+            
+            const months = days / 30;
+            const monthly = Math.min(wage, p.monthlyMax);
+            const total = monthly * months;
+            
+            return { days, postMin, monthly, total };
+        }
+        
+        function calcParental() {
+            const wage = formData.monthlyWage || 0;
+            const months = formData.desiredParentalMonths || 12;
+            const p = POLICY_2025.parental;
+            
+            let total = 0;
+            const breakdown = [];
+            
+            for (let i = 1; i <= Math.min(months, 18); i++) {
+                let monthly;
+                if (i <= 3) {
+                    monthly = Math.min(wage * p.first3.rate, p.first3.max);
+                    if (formData.isSingleParent) monthly = Math.min(wage, p.first3.max + p.singleParentBonus);
+                } else if (i <= 6) {
+                    monthly = Math.min(wage * p.next3.rate, p.next3.max);
+                } else {
+                    monthly = Math.min(Math.max(wage * p.after6.rate, p.after6.min), p.after6.max);
+                }
+                breakdown.push({ month: i, amount: monthly });
+                total += monthly;
+            }
+            
+            return { months, total, breakdown };
+        }
+        
+        function calcSpouse() {
+            const p = POLICY_2025.spouse;
+            return {
+                days: p.days,
+                daily: p.dailyMax,
+                total: p.dailyMax * p.days,
+                usagePeriod: p.usagePeriod
+            };
+        }
+        
+        function calcMiscarriage() {
+            const wage = formData.monthlyWage || 0;
+            const weeks = formData.pregnancyWeeks || 0;
+            const p = POLICY_2025.miscarriage;
+            
+            let days;
+            if (weeks <= 11) days = p.under11;
+            else if (weeks <= 15) days = p.week12to15;
+            else if (weeks <= 21) days = p.week16to21;
+            else if (weeks <= 27) days = p.week22to27;
+            else days = p.over28;
+            
+            const daily = wage / 30;
+            return { days, total: daily * days, note: weeks <= 11 ? '2025년 5일→10일 확대' : '' };
+        }
+        
+        function calcSixPlusSix() {
+            const wage = formData.monthlyWage || 0;
+            const max = 2500000;
+            
+            const breakdown = [];
+            let total = 0;
+            for (let i = 1; i <= 6; i++) {
+                const monthly = Math.min(wage, max);
+                breakdown.push({ month: i, amount: monthly, max });
+                total += monthly;
+            }
+            
+            return { total, breakdown };
+        }
+        
+        function getApplicableRights() {
+            return ALL_RIGHTS.filter(r => r.cond(formData));
+        }
+        
+        function calcTotalBenefit() {
+            let total = 0;
+            const rights = getApplicableRights();
+            
+            if (rights.some(r => r.calc === 'maternity')) total += calcMaternity().total;
+            if (rights.some(r => r.calc === 'parental')) total += calcParental().total;
+            if (rights.some(r => r.calc === 'spouse')) total += calcSpouse().total;
+            if (rights.some(r => r.calc === 'miscarriage')) total += calcMiscarriage().total;
+            
+            return total;
+        }
+        
+        function calcDangerLevel() {
+            const checked = Object.entries(dangerChecks).filter(([_, v]) => v);
+            const critical = checked.filter(([id]) => DANGER_SIGNS.find(s => s.id == id)?.severity === 'critical').length;
+            const high = checked.filter(([id]) => DANGER_SIGNS.find(s => s.id == id)?.severity === 'high').length;
+            
+            if (critical > 0) return { level: 'critical', text: '🚨 긴급 상담 필요', color: '#E53E3E' };
+            if (high >= 2) return { level: 'high', text: '⚠️ 주의 필요', color: '#DD6B20' };
+            if (high >= 1 || checked.length >= 3) return { level: 'medium', text: '📌 확인 필요', color: '#D69E2E' };
+            return { level: 'low', text: '✅ 양호', color: '#38A169' };
+        }
+        
+        // ========== UI 렌더링 ==========
+        function renderSituations() {
+            const grid = document.getElementById('situation-grid');
+            grid.innerHTML = SITUATIONS.map(s => `
+                <button class="situation-btn" data-value="${s.value}">
+                    <span class="situation-icon">${s.icon}</span>
+                    <span class="situation-label">${s.label}</span>
+                    <span class="situation-desc">${s.desc}</span>
+                </button>
+            `).join('');
+            
+            grid.querySelectorAll('.situation-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formData.situation = btn.dataset.value;
+                    grid.querySelectorAll('.situation-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    setTimeout(() => showStep(1), 300);
+                });
+            });
+        }
+        
+        function renderEmployment() {
+            const list = document.getElementById('employment-list');
+            list.innerHTML = EMPLOYMENT_TYPES.map(t => `
+                <button class="option-btn" data-value="${t.value}">
+                    <span class="option-label">${t.label}</span>
+                    ${t.note ? `<span class="option-note">${t.note}</span>` : ''}
+                </button>
+            `).join('');
+            
+            list.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formData.employmentType = btn.dataset.value;
+                    list.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    setTimeout(() => showStep(2), 300);
+                });
+            });
+        }
+        
+        function renderInsurance() {
+            const list = document.getElementById('insurance-list');
+            list.innerHTML = INSURANCE_OPTIONS.map(o => `
+                <button class="option-btn" data-value="${o.value}">
+                    <span class="option-label">${o.label}</span>
+                    ${o.note ? `<span class="option-note">${o.note}</span>` : ''}
+                </button>
+            `).join('');
+            
+            list.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formData.insuranceDays = btn.dataset.value;
+                    list.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    setTimeout(() => { showStep(3); renderExtraOptions(); }, 300);
+                });
+            });
+        }
+        
+        function renderExtraOptions() {
+            const container = document.getElementById('extra-options');
+            let html = '';
+            
+            if (formData.situation === 'pregnant' || formData.situation === 'postBirth') {
+                html = `
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="twins-check">
+                        <span>다태아 (쌍둥이 이상)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="premature-check">
+                        <span>미숙아 출산</span>
+                    </label>
+                `;
+            } else if (formData.situation === 'childcare') {
+                html = `
+                    <div class="select-group">
+                        <label>자녀 나이</label>
+                        <select id="child-age">
+                            ${[...Array(19)].map((_, i) => `<option value="${i}">${i}세</option>`).join('')}
+                        </select>
+                    </div>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="single-parent-check">
+                        <span>한부모 가정</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="both-parents-check">
+                        <span>부모 동시 육아휴직 (6+6)</span>
+                    </label>
+                    <div class="select-group">
+                        <label>희망 휴직 기간</label>
+                        <select id="parental-months">
+                            ${[...Array(18)].map((_, i) => `<option value="${i+1}" ${i+1 === 12 ? 'selected' : ''}>${i+1}개월</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            } else if (formData.situation === 'miscarriage') {
+                html = `
+                    <div class="select-group">
+                        <label>임신 주수</label>
+                        <select id="pregnancy-weeks">
+                            ${[...Array(41)].map((_, i) => `<option value="${i}">${i}주</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+            
+            // 이벤트 바인딩
+            const twinsCheck = document.getElementById('twins-check');
+            const prematureCheck = document.getElementById('premature-check');
+            const childAge = document.getElementById('child-age');
+            const singleParentCheck = document.getElementById('single-parent-check');
+            const bothParentsCheck = document.getElementById('both-parents-check');
+            const parentalMonths = document.getElementById('parental-months');
+            const pregnancyWeeks = document.getElementById('pregnancy-weeks');
+            
+            if (twinsCheck) {
+                twinsCheck.addEventListener('change', (e) => {
+                    formData.isTwins = e.target.checked;
+                    if (e.target.checked && prematureCheck) prematureCheck.checked = false;
+                    formData.isPremature = false;
+                });
+            }
+            if (prematureCheck) {
+                prematureCheck.addEventListener('change', (e) => {
+                    formData.isPremature = e.target.checked;
+                    if (e.target.checked && twinsCheck) twinsCheck.checked = false;
+                    formData.isTwins = false;
+                });
+            }
+            if (childAge) childAge.addEventListener('change', (e) => formData.childAge = parseInt(e.target.value));
+            if (singleParentCheck) singleParentCheck.addEventListener('change', (e) => formData.isSingleParent = e.target.checked);
+            if (bothParentsCheck) bothParentsCheck.addEventListener('change', (e) => formData.bothParentsUse = e.target.checked);
+            if (parentalMonths) parentalMonths.addEventListener('change', (e) => formData.desiredParentalMonths = parseInt(e.target.value));
+            if (pregnancyWeeks) pregnancyWeeks.addEventListener('change', (e) => formData.pregnancyWeeks = parseInt(e.target.value));
+        }
+        
+        function renderResults() {
+            const rights = getApplicableRights();
+            const total = calcTotalBenefit();
+            
+            document.getElementById('total-benefit').textContent = `약 ${formatCurrency(total)}원`;
+            document.getElementById('rights-count').textContent = `해당되는 제도 (${rights.length}개)`;
+            
+            // 카테고리별 그룹화
+            const grouped = {};
+            rights.forEach(r => {
+                if (!grouped[r.cat]) grouped[r.cat] = [];
+                grouped[r.cat].push(r);
+            });
+            
+            const listHtml = Object.entries(grouped).map(([cat, items]) => `
+                <div class="category-group">
+                    <div class="category-header" style="background-color: ${CATEGORIES[cat].color}40;">
+                        ${CATEGORIES[cat].icon} ${CATEGORIES[cat].name}
+                    </div>
+                    ${items.map(r => `
+                        <div class="right-card">
+                            <div class="right-name">${r.name}</div>
+                            <div class="right-desc">${r.desc}</div>
+                            <div class="right-tags">
+                                <span class="tag-benefit">${r.benefit}</span>
+                                <span class="tag-period">${r.period}</span>
+                            </div>
+                            ${r.calc ? `<button class="calc-detail-btn" data-calc="${r.calc}">상세 계산 →</button>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+            
+            document.getElementById('rights-list').innerHTML = listHtml;
+            
+            // 상세 계산 버튼 이벤트
+            document.querySelectorAll('.calc-detail-btn').forEach(btn => {
+                btn.addEventListener('click', () => showCalcModal(btn.dataset.calc));
+            });
+        }
+        
+        function showCalcModal(type) {
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modal-body');
+            
+            let html = '';
+            
+            if (type === 'maternity') {
+                const data = calcMaternity();
+                html = `
+                    <h3 class="modal-title">출산전후휴가 상세 계산</h3>
+                    <div class="calc-row"><span class="calc-label">휴가 기간</span><span class="calc-value">${data.days}일</span></div>
+                    <div class="calc-row"><span class="calc-label">출산 후 최소 사용일</span><span class="calc-value">${data.postMin}일</span></div>
+                    <div class="calc-row"><span class="calc-label">월 급여 (상한 적용)</span><span class="calc-value">${formatCurrency(data.monthly)}원</span></div>
+                    <div class="calc-row total"><span class="calc-label">총 예상 급여</span><span class="calc-value">${formatCurrency(data.total)}원</span></div>
+                    <div class="formula-box">
+                        <strong>산정방식:</strong>
+                        통상임금 × 휴가일수 ÷ 30<br>
+                        (월 상한 210만원 적용)
+                    </div>
+                `;
+            } else if (type === 'parental') {
+                const data = calcParental();
+                html = `
+                    <h3 class="modal-title">육아휴직 급여 상세 계산 (2025년)</h3>
+                    <div class="calc-info-box">✨ 2025년 변경: 사후지급금 폐지, 전액 즉시 지급!</div>
+                    <div class="breakdown-list">
+                        ${data.breakdown.map(b => `
+                            <div class="breakdown-item">
+                                <span class="breakdown-month">${b.month}개월차</span>
+                                <span class="breakdown-amount">${formatCurrency(b.amount)}원</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="calc-row total"><span class="calc-label">${data.months}개월 총 급여</span><span class="calc-value">${formatCurrency(data.total)}원</span></div>
+                    <div class="formula-box">
+                        <strong>산정방식 (2025년):</strong>
+                        • 1~3개월: 통상임금 100% (최대 250만원)<br>
+                        • 4~6개월: 통상임금 100% (최대 200만원)<br>
+                        • 7개월~: 통상임금 80% (70만~160만원)
+                        ${formData.isSingleParent ? '<br>• 한부모: 첫 3개월 최대 300만원' : ''}
+                    </div>
+                `;
+            } else if (type === 'spouse') {
+                const data = calcSpouse();
+                html = `
+                    <h3 class="modal-title">배우자 출산휴가 상세 계산 (2025년)</h3>
+                    <div class="calc-info-box">✨ 2025.2.23.부터 10일→20일로 확대!</div>
+                    <div class="calc-row"><span class="calc-label">휴가 기간</span><span class="calc-value">${data.days}일</span></div>
+                    <div class="calc-row"><span class="calc-label">일 상한액</span><span class="calc-value">${formatCurrency(data.daily)}원</span></div>
+                    <div class="calc-row"><span class="calc-label">사용 기한</span><span class="calc-value">출산 후 ${data.usagePeriod}일 이내</span></div>
+                    <div class="calc-row total"><span class="calc-label">총 예상 급여</span><span class="calc-value">${formatCurrency(data.total)}원</span></div>
+                `;
+            } else if (type === 'miscarriage') {
+                const data = calcMiscarriage();
+                html = `
+                    <h3 class="modal-title">유산·사산휴가 상세 계산</h3>
+                    ${data.note ? `<div class="calc-info-box">✨ ${data.note}</div>` : ''}
+                    <div class="calc-row"><span class="calc-label">임신 주수</span><span class="calc-value">${formData.pregnancyWeeks}주</span></div>
+                    <div class="calc-row"><span class="calc-label">휴가 기간</span><span class="calc-value">${data.days}일</span></div>
+                    <div class="calc-row total"><span class="calc-label">예상 급여</span><span class="calc-value">${formatCurrency(data.total)}원</span></div>
+                    <div class="formula-box">
+                        <strong>주수별 휴가기간:</strong>
+                        • 11주 이내: 10일 (2025년 확대)<br>
+                        • 12~15주: 30일<br>
+                        • 16~21주: 60일<br>
+                        • 22주 이상: 90일
+                    </div>
+                `;
+            } else if (type === 'sixPlusSix') {
+                const data = calcSixPlusSix();
+                html = `
+                    <h3 class="modal-title">6+6 부모육아휴직제 상세 계산</h3>
+                    <div class="calc-info-box">✨ 부모 모두 사용 시 각각 6개월간 상향 급여!</div>
+                    <div class="breakdown-list">
+                        ${data.breakdown.map(b => `
+                            <div class="breakdown-item">
+                                <span class="breakdown-month">${b.month}개월차</span>
+                                <span class="breakdown-amount">${formatCurrency(b.amount)}원 (최대 ${formatCurrency(b.max)}원)</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="calc-row total"><span class="calc-label">6개월 총 급여 (1인)</span><span class="calc-value">${formatCurrency(data.total)}원</span></div>
+                    <div class="formula-box">
+                        <strong>6+6 특례:</strong>
+                        부모 모두 육아휴직 사용 시<br>
+                        각각 6개월간 월 최대 250만원 지급
+                    </div>
+                `;
+            }
+            
+            body.innerHTML = html;
+            modal.classList.add('show');
+        }
+        
+        function renderDangerList() {
+            const list = document.getElementById('danger-list');
+            list.innerHTML = DANGER_SIGNS.map(s => `
+                <label class="danger-item" data-id="${s.id}">
+                    <input type="checkbox" id="danger-${s.id}">
+                    <span class="danger-text">${s.text}</span>
+                    <span class="severity-badge ${s.severity}">${
+                        s.severity === 'critical' ? '긴급' : 
+                        s.severity === 'high' ? '주의' : 
+                        s.severity === 'medium' ? '확인' : '참고'
+                    }</span>
+                </label>
+            `).join('');
+            
+            list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const id = e.target.id.replace('danger-', '');
+                    dangerChecks[id] = e.target.checked;
+                    e.target.closest('.danger-item').classList.toggle('checked', e.target.checked);
+                    updateDangerResult();
+                });
+            });
+        }
+        
+        function updateDangerResult() {
+            const level = calcDangerLevel();
+            const resultBox = document.getElementById('danger-result');
+            const levelEl = document.getElementById('danger-level');
+            const adviceSection = document.getElementById('advice-section');
+            const ctaBox = document.getElementById('danger-cta');
+            
+            resultBox.style.borderColor = level.color;
+            levelEl.style.color = level.color;
+            levelEl.textContent = level.text;
+            
+            const checkedSigns = DANGER_SIGNS.filter(s => dangerChecks[s.id]);
+            
+            if (checkedSigns.length > 0) {
+                adviceSection.innerHTML = `
+                    <h4>💡 대응 방법</h4>
+                    ${checkedSigns.map(s => `
+                        <div class="advice-item">
+                            <strong>${s.text}</strong>
+                            <p>${s.advice}</p>
+                        </div>
+                    `).join('')}
+                `;
+            } else {
+                adviceSection.innerHTML = '';
+            }
+            
+            ctaBox.style.display = (level.level === 'critical' || level.level === 'high') ? 'block' : 'none';
+        }
+        
+        // ========== 초기화 ==========
+        function init() {
+            renderSituations();
+            renderEmployment();
+            renderInsurance();
+            renderDangerList();
+            
+            // 탭 전환
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const tab = btn.dataset.tab;
+                    document.getElementById('diagnosis-tab').classList.toggle('hidden', tab !== 'diagnosis');
+                    document.getElementById('danger-tab').classList.toggle('hidden', tab !== 'danger');
+                });
+            });
+            
+            // 급여 입력
+            const wageInput = document.getElementById('wage-input');
+            const wagePreview = document.getElementById('wage-preview');
+            const calcBtn = document.getElementById('calculate-btn');
+            
+            wageInput.addEventListener('input', () => {
+                const val = parseInt(wageInput.value) || 0;
+                formData.monthlyWage = val;
+                wagePreview.textContent = val > 0 ? `월 ${formatCurrency(val)}원` : '';
+                calcBtn.disabled = val <= 0;
+            });
+            
+            // 계산 버튼
+            calcBtn.addEventListener('click', () => {
+                renderResults();
+                showStep(4);
+            });
+            
+            // 다시하기 버튼
+            document.getElementById('restart-btn').addEventListener('click', () => {
+                formData = {
+                    situation: '', employmentType: '', insuranceDays: '',
+                    monthlyWage: 0, childAge: 0, isTwins: false, isPremature: false,
+                    pregnancyWeeks: 0, hasOtherChildren: false, bothParentsUse: false,
+                    isSingleParent: false, isSecondUser: false, desiredParentalMonths: 12
+                };
+                wageInput.value = '';
+                wagePreview.textContent = '';
+                calcBtn.disabled = true;
+                document.querySelectorAll('.situation-btn, .option-btn').forEach(b => b.classList.remove('selected'));
+                showStep(0);
+            });
+            
+            // 모달 닫기
+            document.getElementById('modal-close').addEventListener('click', () => {
+                document.getElementById('modal').classList.remove('show');
+            });
+            document.getElementById('modal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) {
+                    document.getElementById('modal').classList.remove('show');
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
